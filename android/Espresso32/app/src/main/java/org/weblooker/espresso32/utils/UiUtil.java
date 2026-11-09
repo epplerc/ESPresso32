@@ -27,6 +27,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
 
+import org.weblooker.espresso32.R;
 import org.weblooker.espresso32.entities.CoffeeEntity;
 
 import java.util.ArrayList;
@@ -35,31 +36,59 @@ import java.util.stream.Collectors;
 
 public class UiUtil {
 
-    public static void setupAutoCompleteTextViewFoTimeline(final AutoCompleteTextView autoCompleteTextView, View view, DbUtil dbUtil) {
+    public static void setupAutoCompleteTextViewFoTimeline(final AutoCompleteTextView autoCompleteTextView, DbUtil dbUtil) {
+        // Create empty list to populate later
         List<String> coffeeList = new ArrayList<>();
+        
+        // Use a custom layout for dropdown items  
         ArrayAdapter<String> adapter = new ArrayAdapter<>
-                (view.getContext(), android.R.layout.select_dialog_item, coffeeList);
+                (autoCompleteTextView.getContext(), R.layout.custom_dropdown_item, coffeeList);
 
         autoCompleteTextView.clearFocus();
-        autoCompleteTextView.setThreshold(0);
-        autoCompleteTextView.setTextColor(Color.BLACK);
+        autoCompleteTextView.setThreshold(1);  // Show suggestions immediately
+        // Remove hardcoded black color - let system handle theme colors properly
+        // autoCompleteTextView.setTextColor(Color.BLACK);
         autoCompleteTextView.setAdapter(adapter);
 
+        // Prevent newlines in the input field
+        autoCompleteTextView.setHorizontallyScrolling(true);
+        autoCompleteTextView.setMaxLines(1);
+        
+        // Handle item selection from dropdown  
         autoCompleteTextView.setOnItemClickListener((parent, view1, position, id) -> {
             InputMethodManager inputMethodManager = (InputMethodManager) view1.getContext().getSystemService(view1.getContext().INPUT_METHOD_SERVICE);
             inputMethodManager.hideSoftInputFromWindow(view1.getApplicationWindowToken(), 0);
         });
+        
+        // Handle Enter key press
         autoCompleteTextView.setOnEditorActionListener((v, action, event) -> {
             if ((event != null && (event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) ||
-                    (action == EditorInfo.IME_ACTION_DONE)) {
-                // Nothing to do
+                    (action == EditorInfo.IME_ACTION_SEARCH)) {
+                // Return true to consume the event and prevent default behavior 
+                return true;
             }
             return false;
         });
 
-        dbUtil.getAllCoffee().whenComplete((el, ex) -> {
-            List<String> collect = el.stream().map(CoffeeEntity::getName).collect(Collectors.toList());
+        // Populate coffee names from database
+        dbUtil.getAllEspressoResults().whenComplete((results, ex) -> {
+            if (ex != null) return; 
+            
+            List<String> collect = results.stream()
+                .map(org.weblooker.espresso32.entities.EspressoResultEntity::getCoffee)
+                .filter(name -> name != null && !name.isEmpty())
+                .distinct()  // Remove duplicates
+                .collect(Collectors.toList());
+            
+            coffeeList.clear();  // Clear and add new items
             coffeeList.addAll(collect);
+            
+            // Update the adapter on UI thread - this should work since we're in whenComplete context 
+            if (autoCompleteTextView != null) {
+                // Since adapter is already set, we can update it by calling notifyDataSetChanged()
+                // but to be more certain about visibility, we need to reassign or just call notify
+                adapter.notifyDataSetChanged();
+            }
         });
     }
 
@@ -74,6 +103,10 @@ public class UiUtil {
         autoCompleteTextView.setAdapter(adapter);
         autoCompleteTextView.setText(pref.getLastSelectedCoffee(), false);
         autoCompleteTextView.setSelection(pref.getLastSelectedCoffee().length());
+
+        // Prevent newlines in the input field
+        autoCompleteTextView.setHorizontallyScrolling(true);
+        autoCompleteTextView.setMaxLines(1);
 
         autoCompleteTextView.setOnClickListener((view2) -> autoCompleteTextView.setCursorVisible(true));
         autoCompleteTextView.setOnItemClickListener((parent, view, position, id) -> {

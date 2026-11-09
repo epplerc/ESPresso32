@@ -176,7 +176,7 @@ public class TimelineRowAdapter extends RecyclerView.Adapter<TimelineRowAdapter.
             position = view.findViewById(R.id.position);
             coffee = view.findViewById(R.id.coffee);
             coffeeEdit = view.findViewById(R.id.coffeeEdit);
-            UiUtil.setupAutoCompleteTextViewFoTimeline(coffeeEdit, view, dbUtil);
+            UiUtil.setupAutoCompleteTextViewFoTimeline(coffeeEdit, dbUtil);
             store = view.findViewById(R.id.store);
         }
 

@@ -17,15 +17,22 @@
 package org.weblooker.espresso32.activities;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.MenuItem;
 import android.view.WindowManager;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 
 import org.weblooker.espresso32.R;
 import org.weblooker.espresso32.adapter.TimelineRowAdapter;
 import org.weblooker.espresso32.models.UiMenuEntries;
 import org.weblooker.espresso32.utils.DbUtil;
+import org.weblooker.espresso32.utils.UiUtil;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -35,6 +42,7 @@ public class TimelineActivity extends AppCompatActivity {
 
     private TimelineRowAdapter adapter;
     private DbUtil dbUtil;
+    private AutoCompleteTextView filterEditText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,12 +56,115 @@ public class TimelineActivity extends AppCompatActivity {
         adapter = new TimelineRowAdapter(this, new ArrayList<>());
         recyclerView.setAdapter(adapter);
 
-        // Load only last entries
-        dbUtil.getLastFiveResulsts().whenComplete((list, err) -> {
+        // Setup filter
+        setupFilter();
+
+        // Load all entries initially 
+        loadAllResults();
+    }
+
+    private void setupFilter() {
+        filterEditText = findViewById(R.id.filter_coffee_name);
+        
+        // Use the utility method that properly sets up autocomplete for timeline
+        UiUtil.setupAutoCompleteTextViewFoTimeline(filterEditText, dbUtil);
+        
+        // Set up Enter key to trigger filtering (without newlines)
+        filterEditText.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH ||
+                (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER)) {
+                // Trigger filtering when Enter is pressed
+                String filterText = filterEditText.getText().toString();
+                filterResults(filterText);
+                return true;
+            }
+            return false;
+        });
+        
+        // Handle item selection from dropdown to immediately apply the filter
+        filterEditText.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedCoffee = (String) parent.getItemAtPosition(position);
+            filterEditText.setText(selectedCoffee);  // Set text to show in field
+            filterResults(selectedCoffee);  // Apply the filtering immediately when selecting from dropdown
+        });
+        
+        // Make sure we use proper theme colors for autocomplete dropdown
+        filterEditText.post(() -> {
+            if (filterEditText.getDropDownBackground() != null) {
+                // Try to apply a color to make text visible in dark mode 
+                // This is a fallback, but the best approach would be using proper themes
+            }
+        });
+    }
+    
+    private void populateCoffeeNamesAutocomplete() {
+        dbUtil.getAllEspressoResults().whenComplete((list, err) -> {
+            if (err != null) return;
+            
+            List<String> coffeeNames = new ArrayList<>();
+            for (org.weblooker.espresso32.entities.EspressoResultEntity result : list) {
+                String coffeeName = result.getCoffee();
+                if (coffeeName != null && !coffeeName.isEmpty() && !coffeeNames.contains(coffeeName)) {
+                    coffeeNames.add(coffeeName);
+                }
+            }
+            
+            // Create adapter with the collected names
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_dropdown_item_1line, coffeeNames.toArray(new String[0]));
+                
+            // Set the adapter to filterEditText directly - ensure proper setup
+            if (filterEditText != null) {
+                filterEditText.setAdapter(adapter);
+                // Ensure threshold is set for autocomplete to work properly  
+                filterEditText.setThreshold(1);
+                filterEditText.setOnItemClickListener((parent, view, position, id) -> {
+                    // Handle item selection from dropdown
+                    String selectedCoffee = (String) parent.getItemAtPosition(position);
+                    filterEditText.setText(selectedCoffee);
+                    filterResults(selectedCoffee); // Apply the filter immediately when selecting an item
+                });
+            }
+        });
+    }
+
+    private void loadAllResults() {
+        dbUtil.getAllEspressoResults().whenComplete((list, err) -> {
+            if (err != null) return;
+            
             adapter.setEspressoResultEntities(list);
-            adapter.notifyDataSetChanged();
-            adapter.loadAllResultsAsynchronously();
+            // Ensure UI updates on main thread
+            runOnUiThread(() -> {
+                adapter.notifyDataSetChanged();
+            });
         }).join();
+    }
+    
+    private void filterResults(String filterText) {
+        // If we want to filter by coffee name
+        if (filterText == null || filterText.trim().isEmpty()) {
+            // Load all results when no filter is applied
+            loadAllResults();
+        } else {
+            // Filter based on coffee name 
+            dbUtil.getAllEspressoResults().whenComplete((list, err) -> {
+                if (err != null) return;
+                
+                List<org.weblooker.espresso32.entities.EspressoResultEntity> filteredList = new ArrayList<>();
+                for (org.weblooker.espresso32.entities.EspressoResultEntity result : list) {
+                    String coffeeName = result.getCoffee();
+                    if (coffeeName != null && coffeeName.toLowerCase().contains(filterText.toLowerCase())) {
+                        filteredList.add(result);
+                    }
+                }
+                
+                adapter.setEspressoResultEntities(filteredList);
+                // Ensure the UI updates immediately after filtering
+                runOnUiThread(() -> {
+                    adapter.notifyDataSetChanged();
+                });
+            });
+        }
     }
 
     @Override

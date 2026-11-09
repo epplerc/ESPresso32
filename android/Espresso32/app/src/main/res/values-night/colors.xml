@@ -15,7 +15,7 @@
   ~ limitations under the License.
   -->
 <resources>
-        <color name="colorPrimary">@color/darkgray</color>
+        <color name="colorPrimary">@color/lightlightgray</color>
         <color name="colorPrimaryDark">#000000</color>
         <color name="colorAccent">@color/coffee</color>
 

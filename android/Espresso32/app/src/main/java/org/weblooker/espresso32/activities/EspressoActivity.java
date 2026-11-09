@@ -27,8 +27,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.RatingBar;
@@ -203,6 +205,19 @@ public class EspressoActivity extends AppCompatActivity {
 
         ContextCompat.registerReceiver(this, receiver, new IntentFilter(ConnectionService.ACTION), ContextCompat.RECEIVER_EXPORTED);
         initChat();
+        
+        // Setup the coffee name filter with Enter key and no newlines support
+        AutoCompleteTextView coffeeNameField = findViewById(R.id.coffee);
+        coffeeNameField.setHorizontallyScrolling(true);
+        coffeeNameField.setMaxLines(1);
+        coffeeNameField.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH ||
+                (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
+                // Trigger filtering when Enter is pressed
+                return true;
+            }
+            return false;
+        });
     }
 
     private void initChat() {

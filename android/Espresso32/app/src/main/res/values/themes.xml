@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="materialButtonStyle">@style/material_button_overwrite</item>
+        
+        <!-- Apply custom dropdown style to all AutoCompleteTextViews -->
+        <item name="android:dropDownListViewStyle">@style/CustomDropDownListViewStyle</item>
+    </style>
+
+    <!-- Custom dropdown list style for consistent appearance -->
+    <style name="CustomDropDownListViewStyle" parent="@android:style/Widget.ListView.DropDown">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="android:listSelector">@drawable/list_selector_drawable</item>
+    </style>
+    
+</resources>

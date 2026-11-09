@@ -15,14 +15,6 @@
   -->
 
 <resources>
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="materialButtonStyle">@style/material_button_overwrite</item>
-    </style>
-
-
     <style name="material_button_overwrite" parent="@style/Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/button_color</item>
     </style>
@@ -32,5 +24,17 @@
         <item name="android:maxHeight">36.5dip</item>
     </style>
 
+    <!-- Style for AutoCompleteTextView with proper text color -->
+    <style name="AutoCompleteTextViewStyle" parent="@android:style/Widget.AutoCompleteTextView">
+        <item name="android:textColor">@color/default_text_color</item>
+        <item name="android:textColorHint">@color/lightgray</item>
+        <item name="android:popupBackground">@color/colorPrimaryDark</item>
+    </style>
 
-        </resources>
+    <!-- Style for AutoComplete dropdown items to ensure consistent black/white theme -->
+    <style name="CustomDropDownItemStyle" parent="@android:style/Widget.DropDownItem">
+        <item name="android:textColor">@color/default_text_color</item>
+        <item name="android:background">@color/colorPrimaryDark</item>
+    </style>
+
+</resources>
