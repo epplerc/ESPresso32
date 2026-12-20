@@ -34,6 +34,9 @@
             android:name=".activities.SettingsActivity"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".activities.CoffeeSettingsActivity"
+            android:screenOrientation="portrait" />
+        <activity
             android:name=".activities.TimelineActivity"
             android:screenOrientation="portrait" />
         <activity

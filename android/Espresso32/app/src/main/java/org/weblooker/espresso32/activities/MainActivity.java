@@ -106,6 +106,11 @@ public class MainActivity extends AppCompatActivity {
         MainActivity.this.startActivity(myIntent);
     }
 
+    public void startCoffeeSettingsActivity(View view) {
+        Intent myIntent = new Intent(MainActivity.this, CoffeeSettingsActivity.class);
+        MainActivity.this.startActivity(myIntent);
+    }
+
     public void startTimelineActivity(View view) {
         Intent myIntent = new Intent(MainActivity.this, TimelineActivity.class);
         MainActivity.this.startActivity(myIntent);

@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "206537beaf089ac1e06e6654ea5ca89a",
+    "entities": [
+      {
+        "tableName": "EspressoResultEntity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`uuid` TEXT NOT NULL, `date` INTEGER NOT NULL, `coffee_in` REAL, `coffee_out` REAL, `ratio` REAL, `ratio_set` REAL, `time` REAL, `perfect_time` REAL, `chart_data` TEXT, `min_time` REAL, `max_time` REAL, `coffee` TEXT, `ratingbar` REAL NOT NULL, `notes` TEXT, PRIMARY KEY(`uuid`))",
+        "fields": [
+          {
+            "fieldPath": "uuid",
+            "columnName": "uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "coffeeIn",
+            "columnName": "coffee_in",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "coffeeOut",
+            "columnName": "coffee_out",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "ratio",
+            "columnName": "ratio",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "ratioSet",
+            "columnName": "ratio_set",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "time",
+            "columnName": "time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "perfectTime",
+            "columnName": "perfect_time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "chartData",
+            "columnName": "chart_data",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "minTime",
+            "columnName": "min_time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "maxTime",
+            "columnName": "max_time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "coffee",
+            "columnName": "coffee",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rating",
+            "columnName": "ratingbar",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "uuid"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "CoffeeEntity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `notes` TEXT, `rating` REAL NOT NULL, `ratio` REAL, `perfect_time` REAL, `min_time` REAL, `max_time` REAL, `default_coffee_in` REAL, PRIMARY KEY(`name`))",
+        "fields": [
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rating",
+            "columnName": "rating",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ratio",
+            "columnName": "ratio",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "perfectTime",
+            "columnName": "perfect_time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "minTime",
+            "columnName": "min_time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "maxTime",
+            "columnName": "max_time",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "defaultCoffeeIn",
+            "columnName": "default_coffee_in",
+            "affinity": "REAL",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "name"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '206537beaf089ac1e06e6654ea5ca89a')"
+    ]
+  }
+}

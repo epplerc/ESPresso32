@@ -40,6 +40,10 @@ public class DiagrammSettings {
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     public static LineChart setConfiguration(LineChart lineChart, PreferencesUtil pref) {
+        return setConfiguration(lineChart, pref.getMinTime(), pref.getMaxTime());
+    }
+
+    public static LineChart setConfiguration(LineChart lineChart, float minTime, float maxTime) {
         lineChart.setTouchEnabled(true);
         lineChart.setPinchZoom(true);
         Description desc = new Description();
@@ -50,9 +54,10 @@ public class DiagrammSettings {
         lineChart.setNoDataTextColor(Color.BLACK);
         lineChart.setMaxVisibleValueCount(20);
 
-        LimitLine limitLineH = new LimitLine(pref.getMaxTime(), "Max");
+        lineChart.getXAxis().removeAllLimitLines();
+        LimitLine limitLineH = new LimitLine(maxTime, "Max");
         limitLineH.setLineColor(Color.BLACK);
-        LimitLine limitLineL = new LimitLine(pref.getMinTime(), "Min");
+        LimitLine limitLineL = new LimitLine(minTime, "Min");
         limitLineL.setLineColor(Color.BLACK);
         lineChart.getXAxis().addLimitLine(limitLineL);
         lineChart.getXAxis().addLimitLine(limitLineH);
@@ -100,6 +105,7 @@ public class DiagrammSettings {
         lineChart.setNoDataTextColor(Color.BLACK);
         lineChart.setMaxVisibleValueCount(20);
 
+        lineChart.getXAxis().removeAllLimitLines();
         LimitLine limitLineH = new LimitLine(espressoResultEntity.getMaxTime(), "Max");
         limitLineH.setLineColor(Color.BLACK);
         LimitLine limitLineL = new LimitLine(espressoResultEntity.getMinTime(), "Min");

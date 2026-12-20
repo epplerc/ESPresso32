@@ -32,8 +32,17 @@ public interface CoffeeDao {
     @Query("SELECT * FROM CoffeeEntity ORDER BY  name ASC")
     List<CoffeeEntity> getAll();
 
+    @Query("SELECT * FROM CoffeeEntity WHERE name = :name LIMIT 1")
+    CoffeeEntity getByName(String name);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertCoffee(CoffeeEntity coffeeEntity);
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    void insertCoffeeIfNotExists(CoffeeEntity coffeeEntity);
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    void insertNewCoffee(CoffeeEntity coffeeEntity);
 
     @Delete
     void delete(CoffeeEntity coffeeEntity);

@@ -88,6 +88,9 @@ limitations under the License.
     <string name="settings_max_time"> Max time:</string>
     <string name="settings_set_max_time"> Set the max time:</string>
     <string name="settings_default_coffee_in"> Default coffee in:</string>
+    <string name="settings_timer_start">Timer start:</string>
+    <string name="settings_timer_first_drop">First drop (current behavior)</string>
+    <string name="settings_timer_start_button">Start button (include waiting time)</string>
     <string name="settings_saved">Settings saved</string>
     <string name="remember_weight">Remember weight </string>
     <string name="note_tar">Note: Tare weight of cup.</string>
@@ -105,4 +108,25 @@ limitations under the License.
     <string name="export_message_fail">Export fails</string>
     <string name="Stop">Stop</string>
     <string name="missing_permission">Not all needed permissions are granted!</string>
+    <string name="coffee_settings">Coffee settings</string>
+    <string name="coffee_settings_card">Coffee</string>
+    <string name="coffee_profile">Coffee profile:</string>
+    <string name="coffee_new_profile">+ New coffee</string>
+    <string name="coffee_name">Coffee name:</string>
+    <string name="coffee_name_hint">Enter a unique coffee name</string>
+    <string name="coffee_inherit_hint">Empty = global setting</string>
+    <string name="coffee_profile_help">Leave a value empty to use the global setting.</string>
+    <string name="coffee_notes">Notes:</string>
+    <string name="coffee_notes_hint">Optional tasting notes or other free text</string>
+    <string name="coffee_delete">Delete</string>
+    <string name="coffee_delete_confirm">Delete the profile for %1$s? Espresso history will be kept.</string>
+    <string name="coffee_saved">Coffee profile saved</string>
+    <string name="coffee_deleted">Coffee profile deleted</string>
+    <string name="coffee_name_required">Please enter a coffee name.</string>
+    <string name="coffee_name_exists">A coffee with this name already exists.</string>
+    <string name="coffee_invalid_value">Enter positive numbers or leave a field empty.</string>
+    <string name="coffee_invalid_time_range">Min time must not be greater than max time.</string>
+    <string name="coffee_load_failed">Could not load coffee profiles.</string>
+    <string name="coffee_save_failed">Could not save coffee profile.</string>
+    <string name="coffee_delete_failed">Could not delete coffee profile.</string>
 </resources>

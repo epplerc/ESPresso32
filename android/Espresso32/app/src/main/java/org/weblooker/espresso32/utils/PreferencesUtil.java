@@ -128,6 +128,20 @@ public class PreferencesUtil {
         editor.apply();
     }
 
+    public boolean isStartTimerImmediately() {
+        SharedPreferences sharedPref = context
+                .getSharedPreferences("org.weblooker.espresso32.PREFERENCE_MAIN", Context.MODE_PRIVATE);
+        return sharedPref.getBoolean(Preference.START_TIMER_IMMEDIATELY.name(), false);
+    }
+
+    public void setStartTimerImmediately(boolean startImmediately) {
+        SharedPreferences sharedPref = context
+                .getSharedPreferences("org.weblooker.espresso32.PREFERENCE_MAIN", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putBoolean(Preference.START_TIMER_IMMEDIATELY.name(), startImmediately);
+        editor.apply();
+    }
+
     public String getLastSelectedCoffee() {
         SharedPreferences sharedPref = context
                 .getSharedPreferences("org.weblooker.espresso32.PREFERENCE_MAIN", Context.MODE_PRIVATE);
@@ -149,7 +163,8 @@ public class PreferencesUtil {
                 .setRatio(getRatio())
                 .setPerfectTime(getPerfectTime())
                 .setMaxTime(getMaxTime())
-                .setMinTime(getMinTime());
+                .setMinTime(getMinTime())
+                .setStartTimerImmediately(isStartTimerImmediately());
     }
 
     public void importSettings(Settings settings) {
@@ -159,6 +174,9 @@ public class PreferencesUtil {
         setPerfectTime(settings.getPerfectTime());
         setMaxTime(settings.getMaxTime());
         setMinTime(settings.getMinTime());
+        if (settings.isStartTimerImmediately() != null) {
+            setStartTimerImmediately(settings.isStartTimerImmediately());
+        }
     }
 
 }

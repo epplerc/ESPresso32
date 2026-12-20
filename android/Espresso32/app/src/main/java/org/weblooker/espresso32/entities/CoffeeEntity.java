@@ -35,6 +35,21 @@ public class CoffeeEntity {
     @ColumnInfo(name = "rating")
     private float rating;
 
+    @ColumnInfo(name = "ratio")
+    private Float ratio;
+
+    @ColumnInfo(name = "perfect_time")
+    private Float perfectTime;
+
+    @ColumnInfo(name = "min_time")
+    private Float minTime;
+
+    @ColumnInfo(name = "max_time")
+    private Float maxTime;
+
+    @ColumnInfo(name = "default_coffee_in")
+    private Float defaultCoffeeIn;
+
     public String getName() {
         return name;
     }
@@ -57,5 +72,45 @@ public class CoffeeEntity {
 
     public void setRating(float rating) {
         this.rating = rating;
+    }
+
+    public Float getRatio() {
+        return ratio;
+    }
+
+    public void setRatio(Float ratio) {
+        this.ratio = ratio;
+    }
+
+    public Float getPerfectTime() {
+        return perfectTime;
+    }
+
+    public void setPerfectTime(Float perfectTime) {
+        this.perfectTime = perfectTime;
+    }
+
+    public Float getMinTime() {
+        return minTime;
+    }
+
+    public void setMinTime(Float minTime) {
+        this.minTime = minTime;
+    }
+
+    public Float getMaxTime() {
+        return maxTime;
+    }
+
+    public void setMaxTime(Float maxTime) {
+        this.maxTime = maxTime;
+    }
+
+    public Float getDefaultCoffeeIn() {
+        return defaultCoffeeIn;
+    }
+
+    public void setDefaultCoffeeIn(Float defaultCoffeeIn) {
+        this.defaultCoffeeIn = defaultCoffeeIn;
     }
 }

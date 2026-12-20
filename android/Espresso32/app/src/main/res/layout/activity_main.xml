@@ -415,6 +415,64 @@ android:background="@color/lightlightgray">
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+            <androidx.cardview.widget.CardView
+                android:foreground="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:id="@+id/coffeeSettingsCard"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="190dp"
+                android:layout_margin="10dp"
+                android:padding="0dp"
+                android:onClick="startCoffeeSettingsActivity">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_gravity="left"
+                        android:paddingLeft="10dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/coffee_settings_card"
+                        android:textSize="25dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/darkgray" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/coffee"
+                        android:layout_margin="5dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_height="130dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/round_corner">
+
+                        <RelativeLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="fill_parent">
+
+                            <ImageView
+                                android:layout_gravity="center"
+                                android:layout_width="200dp"
+                                android:layout_height="200dp"
+                                android:contentDescription="@string/coffee_settings"
+                                android:src="@mipmap/ic_launcher_foreground"
+                                android:paddingBottom="10dp"
+                                android:layout_alignParentLeft="true"
+                                android:layout_centerVertical="true" />
+                        </RelativeLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:foreground="?android:attr/selectableItemBackground"
@@ -426,6 +484,7 @@ android:background="@color/lightlightgray">
                 android:layout_margin="10dp"
                 android:padding="0dp"
                 android:onClick="startExportActivity">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -440,12 +499,13 @@ android:background="@color/lightlightgray">
                         android:text="@string/im_export"
                         android:textSize="25dp"
                         android:textStyle="bold"
-                        android:textColor="@color/darkgray"/>
+                        android:textColor="@color/darkgray" />
+
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="@color/coffee"
-                        android:layout_margin="5dp"/>
+                        android:layout_margin="5dp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -458,6 +518,7 @@ android:background="@color/lightlightgray">
                         <RelativeLayout
                             android:layout_width="fill_parent"
                             android:layout_height="fill_parent">
+
                             <ImageView
                                 android:layout_gravity="center"
                                 android:layout_width="200dp"
@@ -465,11 +526,19 @@ android:background="@color/lightlightgray">
                                 android:src="@mipmap/im_export"
                                 android:paddingBottom="10dp"
                                 android:layout_alignParentLeft="true"
-                                android:layout_centerVertical="true"/>
+                                android:layout_centerVertical="true" />
                         </RelativeLayout>
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:clipToPadding="false"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
 
             <androidx.cardview.widget.CardView
@@ -527,6 +596,10 @@ android:background="@color/lightlightgray">
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
         </LinearLayout>
 
 

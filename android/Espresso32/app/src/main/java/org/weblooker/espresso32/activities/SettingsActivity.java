@@ -19,6 +19,7 @@ package org.weblooker.espresso32.activities;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import org.weblooker.espresso32.R;
@@ -57,6 +58,11 @@ public class SettingsActivity extends AppCompatActivity {
             textView.setText(value.toString());
         else
             textView.setText("");
+
+        RadioGroup timerStartMode = findViewById(R.id.settingsTimerStartMode);
+        timerStartMode.check(preferencesUtil.isStartTimerImmediately()
+                ? R.id.settingsTimerStartButton
+                : R.id.settingsTimerFirstDrop);
     }
 
     public void setEspressoSettings(View view) {
@@ -91,6 +97,10 @@ public class SettingsActivity extends AppCompatActivity {
             // Nothing to do
         }
         preferencesUtil.setDefaultCoffeeIn(coffeeIn);
+
+        RadioGroup timerStartMode = findViewById(R.id.settingsTimerStartMode);
+        preferencesUtil.setStartTimerImmediately(
+                timerStartMode.getCheckedRadioButtonId() == R.id.settingsTimerStartButton);
         UiUtil.makeToast(this, getString(R.string.settings_saved));
     }
 }

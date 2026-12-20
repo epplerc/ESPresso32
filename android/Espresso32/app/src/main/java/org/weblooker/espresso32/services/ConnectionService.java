@@ -55,6 +55,7 @@ import org.weblooker.espresso32.activities.MainActivity;
 import org.weblooker.espresso32.models.BleJob;
 import org.weblooker.espresso32.models.BleStatus;
 import org.weblooker.espresso32.models.ScaleModus;
+import org.weblooker.espresso32.models.ScaleStatus;
 import org.weblooker.espresso32.utils.BleCommands;
 import org.weblooker.espresso32.utils.PreferencesUtil;
 
@@ -126,6 +127,7 @@ public class ConnectionService extends Service {
                     case BluetoothAdapter.STATE_OFF:
                     case BluetoothAdapter.STATE_TURNING_OFF:
                         closeGatt();
+                        sendConnectionStatusIntent(BleStatus.DISCONNECTED.toString());
                         Intent myIntent = new Intent(context, EnableDependenciesActivity.class);
                         myIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         context.startActivity(myIntent);
@@ -248,6 +250,18 @@ public class ConnectionService extends Service {
         executeBleCommand();
         preferencesUtil.setCalibrationValue(value);
         return true;
+    }
+
+    public void refreshScaleState() {
+        BluetoothGattCharacteristic settings = characteristics.get(SETTINGS_CHARACTERISTIC_UUID);
+        if (settings != null) {
+            bleCommands.addReadValueToCommandToQueue(settings);
+        }
+        BluetoothGattCharacteristic status = characteristics.get(STATUS_CHARACTERISTIC_UUID);
+        if (status != null) {
+            bleCommands.addReadValueToCommandToQueue(status);
+        }
+        executeBleCommand();
     }
 
     public void executeBleCommand() {
@@ -429,12 +443,14 @@ public class ConnectionService extends Service {
             String uuid = charac.getUuid().toString();
             Log.d(TAG, "onCharacteristicChanged: " + uuid);
             
-            // Weight is small and frequent, broadcast immediately
-            if (uuid.equals(WEIGHT_CHARACTERISTIC_UUID)) {
+            boolean measureStatus = uuid.equals(STATUS_CHARACTERISTIC_UUID) &&
+                    ScaleStatus.MEASSURE.toString().equals(charac.getStringValue(0));
+            // Live weight and the measurement-start status are time sensitive. Keep
+            // final JSON, mode, and READY reads queued so completion cannot overtake
+            // the final result packet.
+            if (uuid.equals(WEIGHT_CHARACTERISTIC_UUID) || measureStatus) {
                 broadcastUpdate(charac);
             } else if (isWatchedCharacteristic(uuid)) {
-                // For Status, Modus, and JSON values, restore original behavior of queuing a read
-                // This ensures we get the full and correct value even if it's large.
                 Log.d(TAG, "Queuing read for watched characteristic change: " + uuid);
                 bleCommands.addReadValueToCommandToQueue(charac);
                 executeBleCommand();

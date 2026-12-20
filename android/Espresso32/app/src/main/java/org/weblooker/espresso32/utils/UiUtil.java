@@ -36,6 +36,10 @@ import java.util.stream.Collectors;
 
 public class UiUtil {
 
+    public interface CoffeeSelectionListener {
+        void onCoffeeSelected(String coffeeName);
+    }
+
     public static void setupAutoCompleteTextViewFoTimeline(final AutoCompleteTextView autoCompleteTextView, DbUtil dbUtil) {
         // Create empty list to populate later
         List<String> coffeeList = new ArrayList<>();
@@ -93,6 +97,11 @@ public class UiUtil {
     }
 
     public static void setupAutoCompleteTextView(final AutoCompleteTextView autoCompleteTextView, DbUtil dbUtil, PreferencesUtil pref) {
+        setupAutoCompleteTextView(autoCompleteTextView, dbUtil, pref, null);
+    }
+
+    public static void setupAutoCompleteTextView(final AutoCompleteTextView autoCompleteTextView, DbUtil dbUtil,
+                                                 PreferencesUtil pref, CoffeeSelectionListener selectionListener) {
         List<String> coffeeList = new ArrayList<>();
         ArrayAdapter<String> adapter = new ArrayAdapter<>
                 (autoCompleteTextView.getContext(), android.R.layout.select_dialog_item, coffeeList);
@@ -110,37 +119,52 @@ public class UiUtil {
 
         autoCompleteTextView.setOnClickListener((view2) -> autoCompleteTextView.setCursorVisible(true));
         autoCompleteTextView.setOnItemClickListener((parent, view, position, id) -> {
+            String coffeeName = autoCompleteTextView.getText().toString().trim();
             storeCoffeeIfNotExists(autoCompleteTextView, dbUtil);
-            pref.setLastSelectedCoffee(autoCompleteTextView.getText().toString());
+            pref.setLastSelectedCoffee(coffeeName);
             autoCompleteTextView.setCursorVisible(false);
+            if (selectionListener != null && !coffeeName.isEmpty()) {
+                selectionListener.onCoffeeSelected(coffeeName);
+            }
 
             InputMethodManager inputMethodManager = (InputMethodManager) view.getContext().getSystemService(view.getContext().INPUT_METHOD_SERVICE);
             inputMethodManager.hideSoftInputFromWindow(view.getApplicationWindowToken(), 0);
         });
         autoCompleteTextView.setOnEditorActionListener((v, action, event) -> {
             if ((event != null && (event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) ||
-                    (action == EditorInfo.IME_ACTION_DONE)) {
+                    (action == EditorInfo.IME_ACTION_DONE) ||
+                    (action == EditorInfo.IME_ACTION_SEARCH)) {
+                String coffeeName = autoCompleteTextView.getText().toString().trim();
                 autoCompleteTextView.setCursorVisible(false);
+                pref.setLastSelectedCoffee(coffeeName);
+                if (selectionListener != null && !coffeeName.isEmpty()) {
+                    selectionListener.onCoffeeSelected(coffeeName);
+                }
+                return true;
             }
             return false;
         });
 
         dbUtil.getAllCoffee().whenComplete((el, ex) -> {
+            if (ex != null) return;
             List<String> collect = el.stream().map(CoffeeEntity::getName).collect(Collectors.toList());
-            coffeeList.addAll(collect);
+            autoCompleteTextView.post(() -> {
+                coffeeList.clear();
+                coffeeList.addAll(collect);
+                adapter.notifyDataSetChanged();
+            });
         });
     }
 
     public static void storeCoffeeIfNotExists(AutoCompleteTextView view, DbUtil dbUtil) {
-        dbUtil.getAllCoffee().whenComplete((el, ex) -> {
-            String coffeeName = view.getText().toString();
-            List<CoffeeEntity> collect = el.stream()
-                    .filter(el2 -> el2.getName().equals(coffeeName))
-                    .collect(Collectors.toList());
-            if (collect.size() == 0) {
+        String coffeeName = view.getText().toString().trim();
+        if (coffeeName.isEmpty()) return;
+
+        dbUtil.getCoffee(coffeeName).whenComplete((coffee, ex) -> {
+            if (ex == null && coffee == null) {
                 CoffeeEntity coffeeEntity = new CoffeeEntity();
                 coffeeEntity.setName(coffeeName);
-                dbUtil.storeCoffee(coffeeEntity);
+                dbUtil.storeCoffeeIfNotExists(coffeeEntity);
             }
         });
     }

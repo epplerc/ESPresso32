@@ -42,7 +42,9 @@ public class DbUtil {
     public DbUtil(Context context) {
 
         if (espressoDatabase == null) {
-            espressoDatabase = Room.databaseBuilder(context, EspressoDatabase.class, DB).build();
+            espressoDatabase = Room.databaseBuilder(context.getApplicationContext(), EspressoDatabase.class, DB)
+                    .addMigrations(EspressoDatabase.MIGRATION_1_2)
+                    .build();
         }
 
         this.espressoResultDao = espressoDatabase.espressoResultDao();
@@ -72,8 +74,24 @@ public class DbUtil {
         return CompletableFuture.supplyAsync(coffeeDao::getAll);
     }
 
+    public CompletableFuture<CoffeeEntity> getCoffee(String name) {
+        return CompletableFuture.supplyAsync(() -> coffeeDao.getByName(name));
+    }
+
+    public CompletableFuture<Void> createCoffee(CoffeeEntity coffeeEntity) {
+        return CompletableFuture.runAsync(() -> coffeeDao.insertNewCoffee(coffeeEntity));
+    }
+
     public CompletableFuture<Void> storeCoffee(CoffeeEntity coffeeEntity) {
         return CompletableFuture.runAsync(() -> coffeeDao.insertCoffee(coffeeEntity));
 
+    }
+
+    public CompletableFuture<Void> storeCoffeeIfNotExists(CoffeeEntity coffeeEntity) {
+        return CompletableFuture.runAsync(() -> coffeeDao.insertCoffeeIfNotExists(coffeeEntity));
+    }
+
+    public CompletableFuture<Void> deleteCoffee(CoffeeEntity coffeeEntity) {
+        return CompletableFuture.runAsync(() -> coffeeDao.delete(coffeeEntity));
     }
 }

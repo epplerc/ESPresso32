@@ -23,6 +23,7 @@ public class Settings {
     private float perfectTime;
     private float maxTime;
     private float minTime;
+    private Boolean startTimerImmediately;
 
     public Settings() {
     }
@@ -78,6 +79,15 @@ public class Settings {
 
     public Settings setMinTime(float minTime) {
         this.minTime = minTime;
+        return this;
+    }
+
+    public Boolean isStartTimerImmediately() {
+        return startTimerImmediately;
+    }
+
+    public Settings setStartTimerImmediately(Boolean startTimerImmediately) {
+        this.startTimerImmediately = startTimerImmediately;
         return this;
     }
 }
